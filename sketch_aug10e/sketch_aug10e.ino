@@ -7,28 +7,6 @@
 #include <Preferences.h>
 #include "skull.h"
 
-/*
-  ============================================================================
-  CYBERDECK FULL MENU SYSTEM
-  ============================================================================
-  New in this version:
-   - WiFi submenu: Scan & Connect / Saved Networks / Add Manually / Back
-   - On-screen keyboard (rotary + buttons) for typing SSID/password
-   - Up to 5 saved networks stored in flash (Preferences/NVS), auto-connect
-     tries them in order at boot
-   - Tetris and Pong, playable inside the same box area the menu uses
-
-  CONTROLS (same physical hardware throughout):
-   - Rotate encoder      : move selection / move character / move piece/paddle
-   - Click encoder (SW)  : select / confirm / rotate tetris piece
-   - buttonPin           : back / backspace / soft drop
-   - buttonPin2          : confirm / hard drop / HOLD to exit a game
-
-  NOTE: WiFi menus and games are "modal" - they take over the screen and
-  block in their own loop until you back out. This keeps the logic simple
-  and is how most handheld menu devices work anyway (one thing at a time).
-  ============================================================================
-*/
 
 #define SCREEN_WIDTH 128
 #define SCREEN_HEIGHT 64
@@ -284,6 +262,9 @@ void settingsMenu() {
   String items[3]     = {"WiFi", "Light", "Back"};
   MenuAction actions[3] = {wifiMenu, lightStub, nullptr};
   runMenu("Settings", items, actions, 3);
+    display.clearDisplay();
+    display.drawBitmap(32, 1, Gear, 64, 64, WHITE);
+    display.display();
 }
 
 void gamesMenu() {
