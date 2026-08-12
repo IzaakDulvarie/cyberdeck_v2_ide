@@ -29,7 +29,7 @@
   and is how most handheld menu devices work anyway (one thing at a time).
   ============================================================================
 */
-
+ 
 #define SCREEN_WIDTH 128
 #define SCREEN_HEIGHT 64
 
