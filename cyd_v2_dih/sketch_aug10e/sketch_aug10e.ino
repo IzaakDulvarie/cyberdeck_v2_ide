@@ -45,7 +45,7 @@ int savedCount = 0;
 int selected = 0;
 int sn = 1;
 int size = 8;
-String menus[8] = {"BLE jammer", "BLE spammer", "Settings", "Games", "BLE functions", "N/A", "N/A", "N/A"};
+String menus[6] = {"Settings", "Games", "BLE functions", "N/A", "N/A", "N/A"};
 
 bool enterPressed = false;
 int lastCLK;
@@ -98,7 +98,7 @@ void setup() {
 // ============================================================================
 void loop() {
   mainmenu();
-  menu_smile();
+
 
   if (enterPressed) {
     enterPressed = false;
@@ -236,12 +236,11 @@ void menu_smile() {
 // DISPATCH - what happens when you press SW on the main menu.
 // Same pattern as every submenu: one action per menu item, matched by index.
 // ============================================================================
-void bleJammerStub()   { showStub("BLE jammer"); }
-void bleSpammerStub()  { showStub("BLE spammer"); }
+
 void bleFunctionsStub() { showStub("BLE functions"); }
 
-MenuAction mainMenuActions[8] = {
-  bleJammerStub, bleSpammerStub, settingsMenu, gamesMenu, bleFunctionsStub,
+MenuAction mainMenuActions[6] = {
+  settingsMenu, gamesMenu, bleFunctionsStub,
   nullptr, nullptr, nullptr
 };
 
@@ -259,12 +258,14 @@ void dispatchSelection() {
 void lightStub() { showStub("Light"); }
 
 void settingsMenu() {
+  display.clearDisplay();
+  display.fillRect(0, 0, 32, 64, WHITE);
+  display.fillRect(96, 0, 32, 64, WHITE);
+  display.drawBitmap(32, 1, settings_bitmap, 64, 64, WHITE);
+  display.display();
   String items[3]     = {"WiFi", "Light", "Back"};
   MenuAction actions[3] = {wifiMenu, lightStub, nullptr};
   runMenu("Settings", items, actions, 3);
-    display.clearDisplay();
-    display.drawBitmap(32, 1, Gear, 64, 64, WHITE);
-    display.display();
 }
 
 void gamesMenu() {
