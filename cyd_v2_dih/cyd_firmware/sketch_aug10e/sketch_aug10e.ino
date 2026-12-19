@@ -804,6 +804,7 @@ void tetrisGame() {
       tetrisGrid[r][c] = 0;
   tetrisScore = 0;
   fallInterval = 600;
+  tft.setRotation(0);
   tft.fillScreen(TFT_BLACK);
   tft.setTextSize(1);
   tft.setTextColor(TFT_WHITE, TFT_BLACK);
@@ -824,6 +825,7 @@ void tetrisGame() {
         btn2HoldStart = millis();
         btn2WasHigh = true;
       } else if (millis() - btn2HoldStart > 500) {
+        tft.setRotation(1);
         return; // exit game
       }
     } else {
