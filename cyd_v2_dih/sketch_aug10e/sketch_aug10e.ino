@@ -275,6 +275,11 @@ void gamesMenu() {
 }
 
 void wifiMenu() {
+  display.clearDisplay();
+  display.fillRect(0, 0, 32, 64, WHITE);
+  display.fillRect(96, 0, 32, 64, WHITE);
+  display.drawBitmap(32, 1, wifi_fullstrength_symbol_bitmap, 64, 64, WHITE);
+  display.display();
   String items[4]     = {"Scan & Connect", "Saved Networks", "Add Manually", "Back"};
   MenuAction actions[4] = {wifiScanAndConnect, wifiSavedNetworksMenu, wifiAddNetworkManually, nullptr};
   runMenu("WiFi", items, actions, 4);
